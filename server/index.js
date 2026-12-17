@@ -1,3 +1,10 @@
-// Entry file for Vercel: the API app (src/index.js) is what runs on the live server.
-// On your computer, keep using `npm run dev` (it starts src/index.js directly).
-export { default } from './src/index.js'
+// Entry file for Vercel (Vercel looks for a file here that uses Express).
+// It wraps the real API from src/index.js. On your computer, keep using `npm run dev`.
+import express from 'express'
+import api from './src/index.js'
+
+const app = express()
+app.set('trust proxy', 1)
+app.use(api)
+
+export default app
