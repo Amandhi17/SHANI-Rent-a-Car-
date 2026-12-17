@@ -1,0 +1,21 @@
+// Popular destinations. "motif" picks the small illustration drawn on each card.
+export const TOURS = [
+  { id: 'sigiriya', name: 'Sigiriya', region: 'Cultural Triangle', motif: 'rock',
+    text: 'Climb the ancient Lion Rock fortress and explore Dambulla’s cave temples nearby.',
+    sky: ['#B9B19F', '#EEE9DE'], land: '#2E5A43' },
+  { id: 'kandy', name: 'Kandy', region: 'Hill Capital', motif: 'temple',
+    text: 'Visit the Temple of the Tooth, stroll around the lake and see the botanical gardens.',
+    sky: ['#A7B3A6', '#EEF0E9'], land: '#1D4531' },
+  { id: 'ella', name: 'Ella', region: 'Uva Hills', motif: 'bridge',
+    text: 'The Nine Arch Bridge, Little Adam’s Peak and tea-covered hills with cool mountain air.',
+    sky: ['#C4BDAD', '#F3EFE6'], land: '#24543B' },
+  { id: 'galle', name: 'Galle', region: 'Southern Coast', motif: 'lighthouse',
+    text: 'Walk the ramparts of the old Dutch Fort and relax on the golden southern beaches.',
+    sky: ['#9FB4B0', '#E8EEEC'], land: '#C4BDAD' },
+  { id: 'yala', name: 'Yala', region: 'National Park', motif: 'safari',
+    text: 'Jeep safaris through Yala for leopards, elephants and wild birdlife.',
+    sky: ['#C9B98F', '#F3EBD7'], land: '#8C8466' },
+  { id: 'nuwara-eliya', name: 'Nuwara Eliya', region: 'Tea Country', motif: 'tea',
+    text: 'Misty tea estates, waterfalls and colonial-era charm in “Little England”.',
+    sky: ['#9C9789', '#E4E0D6'], land: '#2E6B45' },
+]

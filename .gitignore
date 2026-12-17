@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log
+server/node_modules
+server/.env
+public/_upload
+.vercel
+server/vehicle-photos

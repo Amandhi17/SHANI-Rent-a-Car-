@@ -1,0 +1,13 @@
+{
+  "name": "Shani Rent A Car And Tours",
+  "short_name": "Shani Rent A Car",
+  "description": "Car rental and island tours in Sri Lanka — self drive or with driver.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F1EA",
+  "theme_color": "#1D4531",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
