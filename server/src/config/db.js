@@ -7,3 +7,11 @@ export async function connectDB(uri) {
   await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 })
   console.log('✓ MongoDB connected')
 }
+
+// For the live (serverless) server: connect once, and try again on the next request if it failed
+let pending = null
+export function ensureDB(uri = process.env.MONGODB_URI) {
+  if (mongoose.connection.readyState === 1) return Promise.resolve()
+  if (!pending) pending = connectDB(uri).catch((err) => { pending = null; throw err })
+  return pending
+}

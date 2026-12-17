@@ -16,8 +16,7 @@ const cloudinaryReady = configureCloudinary()
 const app = createApp()
 
 if (onVercel) {
-  // On Vercel the app runs as one serverless function: connect once, Mongoose waits for it before each query
-  connectDB(process.env.MONGODB_URI).catch((err) => console.error('✗ Could not connect to MongoDB:', err.message))
+  // On Vercel the app runs as one serverless function: the entry file (server/index.js) connects on the first request
 } else {
   // On your computer (npm run dev): connect, then start listening
   connectDB(process.env.MONGODB_URI)
