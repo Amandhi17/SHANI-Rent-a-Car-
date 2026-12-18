@@ -944,3 +944,8 @@ button.stat:hover { transform: translateY(-2px); box-shadow: 0 16px 28px -18px r
 @media (max-width: 640px) {
   .quick .adm-btn-ghost { font-size: 13px; gap: 6px; white-space: nowrap; }
 }
+
+/* ---------- Phone number check ---------- */
+.adm-field .adm-field-error { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; line-height: 1.4; color: #B42318; }
+.adm-field.has-error input { border-color: #D92D20; background: #FFFBFA; }
+.adm-field.has-error input:focus { border-color: #D92D20; box-shadow: 0 0 0 4px rgba(217, 45, 32, .12); }

@@ -3,6 +3,7 @@ import Icon from './Icon.jsx'
 import { bookingMessage, waLink } from '../whatsapp.js'
 import { isoFromLocal, sendBookingRequest } from '../booking.js'
 import { periodText, photo, vehicleImage } from '../data/vehicles.js'
+import { checkPhone } from '../phone.js'
 
 const EMPTY = {
   name: '', phone: '', pickup: '', dropoff: '', sameReturn: true,
@@ -37,11 +38,21 @@ function BookingPanel({ vehicles, chosenVehicle = '', idPrefix = 'b', compact = 
     if (chosenVehicle) setF((s) => ({ ...s, vehicle: chosenVehicle }))
   }, [chosenVehicle])
 
+  // Phone: checked when the customer leaves the box, and again on send
+  const [phoneError, setPhoneError] = useState('')
   const set = (k) => (e) => {
     const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value
     setF((s) => ({ ...s, [k]: v }))
     setError('')
+    if (k === 'phone') setPhoneError('')
   }
+  const phoneProblem = (value) => {
+    const r = checkPhone(value)
+    if (!r.ok) return r.error
+    if (!r.mobile) return 'Please use a mobile number that has WhatsApp (070–078), so we can confirm your booking.'
+    return ''
+  }
+  const checkPhoneBox = () => { if (f.phone.trim()) setPhoneError(phoneProblem(f.phone)) }
   const id = (k) => `${idPrefix}-${k}`
 
   const submit = async (e) => {
@@ -51,10 +62,14 @@ function BookingPanel({ vehicles, chosenVehicle = '', idPrefix = 'b', compact = 
       setError('Please fill in your name, phone number, pick-up location and both dates.')
       return
     }
-    if (f.phone.replace(/\D/g, '').length < 9) {
-      setError('Please check your phone number — we use it to confirm your booking on WhatsApp.')
+    const phoneMsg = phoneProblem(f.phone)
+    if (phoneMsg) {
+      setPhoneError(phoneMsg)
+      setError(phoneMsg)
+      document.getElementById(id('phone'))?.focus()
       return
     }
+    const phone = checkPhone(f.phone)
     if (!f.sameReturn && !f.dropoff.trim()) {
       setError('Please add the return location, or tick “Return to the same location”.')
       return
@@ -81,7 +96,7 @@ function BookingPanel({ vehicles, chosenVehicle = '', idPrefix = 'b', compact = 
     let note = ''
     try {
       const res = await sendBookingRequest({
-        name: f.name, phone: f.phone,
+        name: f.name, phone: phone.e164,
         vehicleId: chosen?.id, vehicleName: f.vehicle,
         pickupPlace: f.pickup, returnPlace: f.sameReturn ? f.pickup : f.dropoff,
         pickupAt: isoFromLocal(f.pickupAt), returnAt: isoFromLocal(f.returnAt),
@@ -142,9 +157,13 @@ function BookingPanel({ vehicles, chosenVehicle = '', idPrefix = 'b', compact = 
           <label htmlFor={id('name')}>Your name</label>
           <input id={id('name')} value={f.name} onChange={set('name')} placeholder="e.g. Nimal Perera" autoComplete="name" maxLength={80} />
         </div>
-        <div className="field">
+        <div className={`field${phoneError ? ' has-error' : ''}`}>
           <label htmlFor={id('phone')}>WhatsApp number</label>
-          <input id={id('phone')} value={f.phone} onChange={set('phone')} placeholder="07X XXX XXXX" inputMode="tel" autoComplete="tel" maxLength={30} />
+          <input id={id('phone')} type="tel" value={f.phone} onChange={set('phone')} onBlur={checkPhoneBox} placeholder="07X XXX XXXX" inputMode="tel" autoComplete="tel" maxLength={20}
+            aria-invalid={Boolean(phoneError)} aria-describedby={id('phone-help')} />
+          <small id={id('phone-help')} className={phoneError ? 'field-error' : 'field-help'} role={phoneError ? 'alert' : undefined}>
+            {phoneError || 'Sri Lankan mobile, or + and country code if you are overseas'}
+          </small>
         </div>
         {compact && <p className="bm-step"><span>2</span> Trip details</p>}
         <div className="field">

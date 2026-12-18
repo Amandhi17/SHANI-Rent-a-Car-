@@ -602,3 +602,10 @@ button.wa-float { border: 0; cursor: pointer; font: inherit; }
   .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
   .hero-actions .btn { justify-content: center; width: 100%; }
 }
+
+/* ---------- Phone number check ---------- */
+.field .field-help, .field .field-error { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.4; }
+.field .field-help { color: var(--muted); }
+.field .field-error { color: #B42318; font-weight: 500; }
+.field.has-error input, .bm .field.has-error input { border-color: #D92D20; background: #FFFBFA; }
+.field.has-error input:focus, .bm .field.has-error input:focus { border-color: #D92D20; box-shadow: 0 0 0 3px rgba(217, 45, 32, .14); }

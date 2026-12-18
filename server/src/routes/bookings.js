@@ -5,6 +5,7 @@ import Vehicle from '../models/Vehicle.js'
 import { requireAdmin } from '../middleware/auth.js'
 import { parseDay, time } from '../utils/dates.js'
 import { clashMessage, findClash } from '../utils/availability.js'
+import { checkPhone } from '../utils/phone.js'
 
 const router = Router()
 router.use(requireAdmin) // every booking route is for the admin only
@@ -22,7 +23,15 @@ async function readFields(body, { partial = false, current = null } = {}) {
     if (!name) errors.push('Customer name is required.')
     else out.customerName = name.slice(0, 80)
   }
-  if (has('phone')) out.phone = String(body.phone).trim().slice(0, 30)
+  if (has('phone')) {
+    const raw = String(body.phone ?? '').trim()
+    if (!raw) out.phone = '' // phone is optional for bookings added by the admin
+    else {
+      const r = checkPhone(raw)
+      if (r.ok) out.phone = r.e164
+      else errors.push(r.error)
+    }
+  }
 
   if (has('vehicleId')) {
     const id = String(body.vehicleId || '')

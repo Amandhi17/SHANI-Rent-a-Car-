@@ -1,4 +1,5 @@
 import { BUSINESS } from './config.js'
+import { checkPhone } from './phone.js'
 
 /** Build a wa.me link that opens WhatsApp with a ready-made message. */
 export function waLink(message = '') {
@@ -113,13 +114,10 @@ function when(dt) {
   return { date, time }
 }
 
-// 0767773029 / 767773029 / +94 76 777 3029 → +94767773029
+// Any accepted way of typing the number → +94767773029 (falls back to what was typed)
 function intlPhone(phone = '') {
-  const digits = phone.replace(/\D/g, '')
-  if (/^0\d{9}$/.test(digits)) return '+94' + digits.slice(1)
-  if (/^7\d{8}$/.test(digits)) return '+94' + digits
-  if (/^94\d{9}$/.test(digits)) return '+' + digits
-  return phone.trim()
+  const r = checkPhone(phone)
+  return r.ok ? r.e164 : String(phone).trim()
 }
 
 export function bookingMessage(f) {

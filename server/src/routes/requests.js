@@ -4,6 +4,7 @@ import rateLimit from 'express-rate-limit'
 import Booking from '../models/Booking.js'
 import Vehicle from '../models/Vehicle.js'
 import { DAY, parseDay, todayUTC } from '../utils/dates.js'
+import { checkPhone } from '../utils/phone.js'
 
 /**
  * PUBLIC — the website's booking form sends the customer's request here.
@@ -36,12 +37,14 @@ router.post('/', limiter, express.text({ type: 'text/plain', limit: '8kb' }), as
     if (!body || typeof body !== 'object') return res.status(400).json({ message: 'Bad request.' })
 
     const customerName = str(body.name, 80)
-    const phone = str(body.phone, 30)
+    const phoneCheck = checkPhone(str(body.phone, 30))
+    const phone = phoneCheck.ok ? phoneCheck.e164 : ''
     const pickupAt = new Date(body.pickupAt)
     const returnAt = new Date(body.returnAt)
     const errors = []
     if (customerName.length < 2) errors.push('Please enter your name.')
-    if (phone.replace(/\D/g, '').length < 9) errors.push('Please enter a valid phone number.')
+    if (!phoneCheck.ok) errors.push(phoneCheck.error)
+    else if (!phoneCheck.mobile) errors.push('Please use a mobile number that has WhatsApp, so we can confirm your booking.')
     if (Number.isNaN(pickupAt.getTime()) || Number.isNaN(returnAt.getTime())) errors.push('Please choose your pick-up and return dates.')
     else {
       if (returnAt <= pickupAt) errors.push('The return time must be after the pick-up time.')
