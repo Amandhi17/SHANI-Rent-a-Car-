@@ -15,6 +15,7 @@ const P = {
   map: (<><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z" /><path d="M9 3v15M15 6v15" /></>),
   wheel: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="3" /><path d="M12 15v7M9.5 10.5 2.5 9M14.5 10.5l7-1.5" /></>),
   shield: (<><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>),
+  download: (<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></>),
   menu: (<path d="M4 6h16M4 12h16M4 18h16" />),
   close: (<path d="M18 6 6 18M6 6l12 12" />),
   arrow: (<path d="M5 12h14M12 5l7 7-7 7" />),

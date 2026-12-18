@@ -3,7 +3,7 @@ import Icon from '../../components/Icon.jsx'
 import { api } from '../../api.js'
 import { vehicleImage, vehicleImages } from '../../data/vehicles.js'
 import VehicleForm from '../VehicleForm.jsx'
-import { Confirm, Empty, PageHead, Tip, fmtDay } from '../ui.jsx'
+import { Confirm, Empty, PageHead, PdfButton, Tip, fmtDay } from '../ui.jsx'
 
 export default function VehiclesPage({ token, notify, onError, intent, clearIntent }) {
   const [vehicles, setVehicles] = useState([])
@@ -57,6 +57,7 @@ export default function VehiclesPage({ token, notify, onError, intent, clearInte
   return (
     <div>
       <PageHead kicker="Your fleet" title="Your vehicles" subtitle="These are the vehicles customers see on your website.">
+        <PdfButton disabled={loading} make={(pdf) => pdf.vehiclesPdf({ vehicles: shown, query })} />
         <button className="adm-btn adm-btn-primary" onClick={() => setEditing({})}><Icon name="plus" size={18} /> Add vehicle</button>
       </PageHead>
       <Tip>Vehicles are blocked on the website <strong>automatically</strong> when you confirm a booking, and freed when you click <strong>Mark returned</strong>. Use the switch only to hide a vehicle for other reasons, like repairs.</Tip>

@@ -3,7 +3,7 @@ import Icon from '../../components/Icon.jsx'
 import { api } from '../../api.js'
 import BookingForm from './BookingForm.jsx'
 import { confirmMessage, messageFor, returnMessage } from '../messages.js'
-import { ACTIVE, Confirm, Empty, PageHead, STATUSES, StatusBadge, daysText, fmtDay, money, toInput, todayInput, waUrl } from '../ui.jsx'
+import { ACTIVE, Confirm, Empty, PageHead, PdfButton, STATUSES, StatusBadge, daysText, fmtDay, money, toInput, todayInput, waUrl } from '../ui.jsx'
 
 export default function BookingsPage({ token, notify, onError, intent, clearIntent, refreshBadge }) {
   const [bookings, setBookings] = useState([])
@@ -107,6 +107,7 @@ export default function BookingsPage({ token, notify, onError, intent, clearInte
   return (
     <div>
       <PageHead kicker="Reservations" title="Bookings" subtitle="Keep track of every rental in one place.">
+        <PdfButton disabled={loading} make={(pdf) => pdf.bookingsPdf({ rows: shown, status, query })} />
         <button className="adm-btn adm-btn-primary" onClick={() => setEditing({})}><Icon name="plus" size={18} /> Add booking</button>
       </PageHead>
 

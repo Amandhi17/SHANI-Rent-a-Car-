@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Icon from '../../components/Icon.jsx'
 import { api } from '../../api.js'
-import { Empty, PageHead, Tip, fmtFull, money, waUrl } from '../ui.jsx'
+import { Empty, PageHead, PdfButton, Tip, fmtFull, money, waUrl } from '../ui.jsx'
 
 const TONES = ['green', 'blue', 'purple', 'amber', 'mint']
 
@@ -25,7 +25,9 @@ export default function CustomersPage({ token, go, onError }) {
 
   return (
     <div>
-      <PageHead kicker="People who rent with you" title="Customers" subtitle="Everyone who has booked with you." />
+      <PageHead kicker="People who rent with you" title="Customers" subtitle="Everyone who has booked with you.">
+        <PdfButton disabled={!list} make={(pdf) => pdf.customersPdf({ customers: shown, query })} />
+      </PageHead>
       <Tip>Customers are added automatically from your bookings — you don’t need to enter them separately.</Tip>
 
       <div className="adm-toolbar">

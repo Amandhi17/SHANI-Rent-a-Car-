@@ -3,7 +3,7 @@ import Icon from '../../components/Icon.jsx'
 import { api } from '../../api.js'
 import LineChart from '../LineChart.jsx'
 import { Change, PERIODS, trendLabel } from '../Dashboard.jsx'
-import { Empty, PageHead, StatusBadge, Tip, money, shortMoney } from '../ui.jsx'
+import { Empty, PageHead, PdfButton, StatusBadge, Tip, money, shortMoney } from '../ui.jsx'
 
 export default function ReportsPage({ token, onError }) {
   const [days, setDays] = useState(30)
@@ -31,6 +31,11 @@ export default function ReportsPage({ token, onError }) {
             {PERIODS.map(([d, l]) => <option key={d} value={d}>{l}</option>)}
           </select>
         </label>
+        <PdfButton disabled={!s} make={(pdf) => pdf.businessPdf({
+          stats: s,
+          periodLabel: PERIODS.find(([d]) => d === days)?.[1] || `Last ${days} days`,
+          trend: s.trend.map((p) => ({ label: trendLabel(p.date, days), value: p.revenue })),
+        })} />
       </PageHead>
       <Tip>Numbers count bookings by their pick-up date. Cancelled bookings are not included in revenue.</Tip>
 

@@ -1,5 +1,5 @@
 // Small shared pieces for the admin pages
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Icon from '../components/Icon.jsx'
 
 export const STATUSES = ['Pending', 'Confirmed', 'In Progress', 'Completed', 'Cancelled']
@@ -35,6 +35,28 @@ export function waUrl(phone, text = '') {
 export function StatusBadge({ status }) {
   const cls = { Pending: 'st-pending', Confirmed: 'st-confirmed', 'In Progress': 'st-progress', Completed: 'st-done', Cancelled: 'st-cancel' }[status] || ''
   return <span className={`st ${cls}`}>{status}</span>
+}
+
+// "Download PDF" button — the PDF code is only loaded when it is clicked
+export function PdfButton({ make, disabled, label = 'Download PDF' }) {
+  const [state, setState] = useState('')
+  const click = async () => {
+    setState('busy')
+    try {
+      const pdf = await import('./pdf.js')
+      await make(pdf)
+      setState('')
+    } catch (err) {
+      console.error(err)
+      setState('failed')
+      setTimeout(() => setState(''), 4000)
+    }
+  }
+  return (
+    <button type="button" className={`adm-btn adm-btn-ghost pdf-btn${state === 'failed' ? ' is-failed' : ''}`} onClick={click} disabled={disabled || state === 'busy'} title="Download this list as a PDF report">
+      <Icon name="download" size={18} /> {state === 'busy' ? 'Preparing PDF…' : state === 'failed' ? 'Could not create — try again' : label}
+    </button>
+  )
 }
 
 export function PageHead({ kicker, title, subtitle, children }) {
